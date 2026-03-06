@@ -1,0 +1,92 @@
+{
+  "frek_version": "0.4",
+  "mix_id": "FREK-2026-MQ-001",
+  "artist": {
+    "name": "DJ Chimin",
+    "legal_name": "Prénom Nom",
+    "territory": "MQ",
+    "sacem_id": "000000000",
+    "public_key": "frek:pk:a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
+  },
+  "event": {
+    "name": "Culture Connect 2026 — Chimin Savann",
+    "date": "2026-05-22",
+    "location": "Scène Principale — Fort-de-France",
+    "city": "Fort-de-France",
+    "country": "MQ",
+    "gps": {
+      "lat": 14.6037,
+      "lng": -61.0686,
+      "accuracy_meters": 10
+    }
+  },
+  "tracklist": [
+    {
+      "position": 1,
+      "title": "Titre exemple 1",
+      "artist": "Artiste 1",
+      "label": "Label Caribéen",
+      "isrc": "FRZ262600001",
+      "duration_seconds": 240,
+      "timestamp_in_mix": 0
+    },
+    {
+      "position": 2,
+      "title": "Titre exemple 2",
+      "artist": "Artiste 2",
+      "label": "Label International",
+      "isrc": "GBR262600002",
+      "duration_seconds": 360,
+      "timestamp_in_mix": 235
+    },
+    {
+      "position": 3,
+      "title": "Titre exemple 3",
+      "artist": "Artiste 3",
+      "label": "Label Local",
+      "isrc": "MQZ262600003",
+      "duration_seconds": 290,
+      "timestamp_in_mix": 590
+    }
+  ],
+  "audio_fingerprint": "frek:fp:a3f8c1d2e9b4f7a0c2d1e8b3f6a9c4d7",
+  "proof_level": "strong",
+  "capture_method": "node_realtime",
+  "duration_seconds": 5400,
+  "bpm": 128,
+  "bpm_source": "auto_detected",
+  "genre": ["Zouk", "Afrobeats", "Dancehall"],
+  "territory": "MQ",
+  "operator": {
+    "name": "Opérateur CC2026",
+    "level": "certified",
+    "public_key": "frek:pk:b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
+    "frek_operator_id": "OP-2026-001"
+  },
+  "cosignatures": {
+    "organizer": {
+      "name": "Kilti Konet / CVLN Group",
+      "signature": "ed25519:aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344",
+      "public_key": "frek:pk:c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4",
+      "signed_at": "2026-05-22T23:45:00Z"
+    },
+    "artist": {
+      "signature": "ed25519:11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd11223344aabbccdd",
+      "public_key": "frek:pk:a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+      "signed_at": "2026-05-23T00:10:00Z"
+    }
+  },
+  "rfc3161_token": "MIIHkgYJKoZIhvcNAQcCoIIHgzCCB38CAQMxDTALBglghkgBZQMEAgEwCwYJKoZIhvcNAQcB...",
+  "bitcoin_anchor": "a1b2c3d4e5f6789012345678901234567890123456789012345678901234567890ab",
+  "external_refs": [
+    {
+      "url": "https://instagram.com/p/example123",
+      "type": "social_post",
+      "date": "2026-05-22T22:30:00Z"
+    }
+  ],
+  "jurisdiction": "WIPO-CAM",
+  "signature": "ed25519:9988776655443322998877665544332299887766554433229988776655443322998877665544332299887766554433229988776655443322998877665544332299887766",
+  "public_key": "frek:pk:b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
+  "created_at": "2026-05-23T00:30:00Z"
+}

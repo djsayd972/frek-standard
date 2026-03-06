@@ -1,0 +1,44 @@
+{
+  "_NOTICE": "Ce fichier est un exemple INVALIDE intentionnel. Il illustre les erreurs courantes.",
+  "_ERRORS": [
+    "mix_id manquant (champ obligatoire)",
+    "frek_version absente",
+    "audio_fingerprint absent (champ obligatoire en v0.4)",
+    "tracklist vide (minItems: 1)",
+    "signature format invalide (doit commencer par ed25519:)",
+    "public_key format invalide (doit commencer par frek:pk:)",
+    "created_at absent (champ obligatoire)",
+    "champ 'extra_field' non autorisé (additionalProperties: false)"
+  ],
+
+  "artist": {
+    "name": "DJ Exemple Invalide",
+    "territory": "MARTINIQUE"
+  },
+
+  "event": {
+    "name": "Événement Test",
+    "date": "22/05/2026"
+  },
+
+  "tracklist": [],
+
+  "audio_fingerprint": "pas-un-hash-valide",
+
+  "signature": "ceci-nest-pas-une-signature-ed25519",
+
+  "public_key": "ceci-nest-pas-une-cle-frek",
+
+  "extra_field": "ce champ n'est pas autorisé dans le schéma FREK v0.4",
+
+  "_VALID_WOULD_REQUIRE": {
+    "frek_version": "0.4",
+    "mix_id": "FREK-2026-MQ-001",
+    "audio_fingerprint": "frek:fp:a3f8c1d2e9b4f7a0c2d1e8b3f6a9c4d7",
+    "tracklist_min_1_item": true,
+    "signature": "ed25519:[128 hex chars]",
+    "public_key": "frek:pk:[64 hex chars]",
+    "created_at": "2026-05-23T00:30:00Z",
+    "event_date_format": "YYYY-MM-DD"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "frek_version": "0.4",
+  "mix_id": "FREK-2026-MQ-001",
+  "created_at": "2026-05-22T21:30:00Z",
+  "proof_level": "strong",
+  "capture_device": "frek_node",
+  "artist": {
+    "name": "DJ Chimin",
+    "legal_name": "Jean-Baptiste Rosile",
+    "territory": "MQ",
+    "sacem_id": "00123456",
+    "public_key": "frek:pk:a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+    "signature": "ed25519:aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233ab"
+  },
+  "event": {
+    "name": "Culture Connect 2026",
+    "date": "2026-05-22",
+    "location": "Tropiques Atrium Scene Nationale",
+    "city": "Fort-de-France",
+    "country": "MQ",
+    "gps": {
+      "lat": 14.6015,
+      "lng": -61.0588,
+      "accuracy_m": 10
+    },
+    "organizer": {
+      "name": "Kilti Konet",
+      "public_key": "frek:pk:b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
+      "signature": "ed25519:bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bc"
+    }
+  },
+  "tracklist": [
+    {
+      "position": 1,
+      "title": "Chimin Savann",
+      "artist": "Jacob Desvarieux",
+      "label": "Déclic Communication",
+      "isrc": "FRZ262600001",
+      "timestamp_in_mix": "00:00:00"
+    },
+    {
+      "position": 2,
+      "title": "Zouk La Sé Sèl Médikaman Nou Ni",
+      "artist": "Kassav",
+      "label": "Déclic Communication",
+      "isrc": "FRZ198500012",
+      "timestamp_in_mix": "00:04:30"
+    },
+    {
+      "position": 3,
+      "title": "Kolé Séré",
+      "artist": "Kassav",
+      "isrc": "FRZ198700034",
+      "timestamp_in_mix": "00:08:15"
+    }
+  ],
+  "audio_fingerprint": "frek:fp:a3f2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4",
+  "fingerprint_layers": {
+    "fp_low":    "frek:fp:low:1a2b3c4d5e6f7a8b",
+    "fp_mid":    "frek:fp:mid:9c8b7a6f5e4d3c2b",
+    "fp_high":   "frek:fp:high:f1e2d3c4b5a69788",
+    "fp_rhythm": "frek:fp:rhy:aabbccdd11223344"
+  },
+  "duration": 7200,
+  "bpm": 126.4,
+  "genre": ["Zouk", "Afrobeats", "Dancehall"],
+  "room_signature": {
+    "rt60_ms": 1840,
+    "resonance_hz": [42.5, 87.3, 164.8]
+  },
+  "rfc3161_token": "MIIBxTCCAW0CAQAwgbQwgbEwDQYJYIZIAWUDBAIBBQAEIPxyz123abc...",
+  "bitcoin_anchor": {
+    "txid": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+    "block_height": 845231,
+    "timestamp": "2026-05-22T21:35:12Z"
+  },
+  "external_refs": [
+    {
+      "url": "https://instagram.com/p/example123",
+      "type": "photo",
+      "timestamp": "2026-05-22T21:45:00Z"
+    }
+  ],
+  "operator": {
+    "name": "Laurent Coeurvolan",
+    "level": "certified",
+    "public_key": "frek:pk:c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+  },
+  "jurisdiction": "WIPO-CAM",
+  "signature": "ed25519:ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455ccddee334455cd",
+  "public_key": "frek:pk:c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4"
+}

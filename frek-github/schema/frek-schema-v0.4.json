@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://frekcore.com/schema/frek-v0.4.json",
+  "title": "FREK Attestation v0.4",
+  "description": "FREK® — Standard d'identification et certification des DJ mixes. © 2025-2026 CVLN Group. Licence CC BY 4.0.",
+  "type": "object",
+  "required": [
+    "frek_version",
+    "mix_id",
+    "created_at",
+    "artist",
+    "event",
+    "tracklist",
+    "audio_fingerprint",
+    "signature",
+    "public_key"
+  ],
+  "properties": {
+    "frek_version": {
+      "type": "string",
+      "description": "Version du schéma FREK utilisé",
+      "enum": ["0.4"],
+      "example": "0.4"
+    },
+    "mix_id": {
+      "type": "string",
+      "description": "FREK-ID unique. Format : FREK-YYYY-XX-NNN",
+      "pattern": "^FREK-[0-9]{4}-[A-Z]{2}-[0-9]{3,}(-[a-f0-9]{8})?$",
+      "example": "FREK-2026-MQ-001"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp ISO 8601 de création de l'attestation",
+      "example": "2026-05-22T21:30:00Z"
+    },
+    "artist": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nom de scène du DJ / artiste"
+        },
+        "legal_name": {
+          "type": "string",
+          "description": "Nom légal complet (optionnel)"
+        },
+        "territory": {
+          "type": "string",
+          "description": "Code territoire ISO 3166-1 alpha-2",
+          "pattern": "^[A-Z]{2}$",
+          "example": "MQ"
+        },
+        "sacem_id": {
+          "type": "string",
+          "description": "Numéro SACEM si affilié"
+        },
+        "adami_id": {
+          "type": "string",
+          "description": "Numéro ADAMI si affilié"
+        },
+        "public_key": {
+          "type": "string",
+          "description": "Clé publique Ed25519 de l'artiste pour cosignature. Format : frek:pk:[hex]"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Cosignature Ed25519 de l'artiste. Format : ed25519:[hex]"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["name", "date"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nom de l'événement"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date de la performance. Format : YYYY-MM-DD"
+        },
+        "location": {
+          "type": "string",
+          "description": "Nom du lieu"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "gps": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "accuracy_m": { "type": "number" }
+          }
+        },
+        "organizer": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "public_key": { "type": "string" },
+            "signature": { "type": "string" }
+          }
+        }
+      }
+    },
+    "tracklist": {
+      "type": "array",
+      "description": "Liste des oeuvres diffusées dans le mix",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["position", "title", "artist"],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "isrc": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$"
+          },
+          "timestamp_in_mix": {
+            "type": "string",
+            "description": "Position dans le mix. Format : HH:MM:SS",
+            "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "audio_fingerprint": {
+      "type": "string",
+      "description": "Empreinte spectrale FFT non-réversible. Format : frek:fp:[sha256hex]",
+      "pattern": "^frek:fp:[a-f0-9]{32,64}$"
+    },
+    "fingerprint_layers": {
+      "type": "object",
+      "description": "Fingerprint multi-résolution v0.5+",
+      "properties": {
+        "fp_low":    { "type": "string", "description": "20-500 Hz" },
+        "fp_mid":    { "type": "string", "description": "500Hz-4kHz" },
+        "fp_high":   { "type": "string", "description": "4-20kHz" },
+        "fp_rhythm": { "type": "string", "description": "Enveloppe temporelle" }
+      }
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Durée en secondes (calculée automatiquement par le noeud)"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "BPM moyen détecté automatiquement"
+    },
+    "genre": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "proof_level": {
+      "type": "string",
+      "description": "Niveau de preuve de l'attestation",
+      "enum": ["strong", "standard", "weak"],
+      "default": "standard"
+    },
+    "capture_device": {
+      "type": "string",
+      "description": "Dispositif de capture utilisé",
+      "enum": ["frek_node", "frek_go_mobile", "frek_go_web", "external_recorder"]
+    },
+    "ambient_fingerprint": {
+      "type": "string",
+      "description": "Empreinte acoustique ambiante (témoin sonore)"
+    },
+    "room_signature": {
+      "type": "object",
+      "description": "Signature acoustique de la salle",
+      "properties": {
+        "rt60_ms": { "type": "number" },
+        "resonance_hz": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "rfc3161_token": {
+      "type": "string",
+      "description": "Token d'horodatage RFC 3161 encodé en base64"
+    },
+    "bitcoin_anchor": {
+      "type": "object",
+      "description": "Ancrage Bitcoin OP_RETURN",
+      "properties": {
+        "txid": { "type": "string" },
+        "block_height": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "external_refs": {
+      "type": "array",
+      "description": "Références externes de corroboration (posts publics, médias)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "type": { "type": "string", "enum": ["social_post", "photo", "video", "article", "other"] },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "description": "Opérateur FREK ayant créé l'attestation",
+      "properties": {
+        "name": { "type": "string" },
+        "level": { "type": "string", "enum": ["novice", "confirmed", "certified"] },
+        "public_key": { "type": "string" }
+      }
+    },
+    "jurisdiction": {
+      "type": "string",
+      "description": "Juridiction désignée pour les litiges",
+      "default": "WIPO-CAM",
+      "example": "WIPO-CAM"
+    },
+    "signature": {
+      "type": "string",
+      "description": "Signature Ed25519 de l'operateur FREK. Format : ed25519:[hex]",
+      "pattern": "^ed25519:[a-f0-9]{128}$"
+    },
+    "public_key": {
+      "type": "string",
+      "description": "Cle publique Ed25519 de l'operateur. Format : frek:pk:[hex]",
+      "pattern": "^frek:pk:[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}
