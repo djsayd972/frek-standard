@@ -9,6 +9,7 @@ const TerritoryRegex = /^[A-Z]{2}$/;
 const IsrcRegex = /^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$/;
 const TimecodeRegex = /^[0-9]{2}:[0-9]{2}:[0-9]{2}$/;
 const FingerprintRegex = /^frek:fp:[a-f0-9]{32,64}$/;
+const FingerprintLayerRegex = /^frek:fp:(low|mid|high|rhy):[a-f0-9]{16,64}$/;
 const SignatureRegex = /^ed25519:[a-f0-9]{128}$/;
 const PublicKeyRegex = /^frek:pk:[a-f0-9]{64}$/;
 
@@ -27,7 +28,7 @@ export const FrekSchema = z.object({
     adami_id: z.string().optional(),
     public_key: PublicKey.optional(),
     signature: Signature.optional(),
-  }),
+  }).strict(),
   event: z.object({
     name: z.string(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Format attendu : YYYY-MM-DD'),
@@ -38,13 +39,14 @@ export const FrekSchema = z.object({
       lat: z.number().optional(),
       lng: z.number().optional(),
       accuracy_m: z.number().optional(),
-    }).optional(),
+    }).strict().optional(),
     organizer: z.object({
       name: z.string().optional(),
       public_key: PublicKey.optional(),
       signature: Signature.optional(),
-    }).optional(),
-  }),
+      signed_at: z.string().datetime().optional(),
+    }).strict().optional(),
+  }).strict(),
   tracklist: z.array(z.object({
     position: z.number().int().min(1),
     title: z.string(),
@@ -52,14 +54,14 @@ export const FrekSchema = z.object({
     label: z.string().optional(),
     isrc: z.string().regex(IsrcRegex).optional(),
     timestamp_in_mix: z.string().regex(TimecodeRegex).optional(),
-  })).min(1),
+  }).strict()).min(1),
   audio_fingerprint: z.string().regex(FingerprintRegex),
   fingerprint_layers: z.object({
-    fp_low: z.string().optional(),
-    fp_mid: z.string().optional(),
-    fp_high: z.string().optional(),
-    fp_rhythm: z.string().optional(),
-  }).optional(),
+    fp_low: z.string().regex(FingerprintLayerRegex).optional(),
+    fp_mid: z.string().regex(FingerprintLayerRegex).optional(),
+    fp_high: z.string().regex(FingerprintLayerRegex).optional(),
+    fp_rhythm: z.string().regex(FingerprintLayerRegex).optional(),
+  }).strict().optional(),
   duration: z.number().int().optional(),
   bpm: z.number().optional(),
   genre: z.array(z.string()).optional(),
@@ -69,23 +71,23 @@ export const FrekSchema = z.object({
   room_signature: z.object({
     rt60_ms: z.number().optional(),
     resonance_hz: z.array(z.number()).optional(),
-  }).optional(),
+  }).strict().optional(),
   rfc3161_token: z.string().optional(),
   bitcoin_anchor: z.object({
-    txid: z.string().optional(),
+    txid: z.string().regex(/^[a-f0-9]{64}$/).optional(),
     block_height: z.number().int().optional(),
     timestamp: z.string().datetime().optional(),
-  }).optional(),
+  }).strict().optional(),
   external_refs: z.array(z.object({
     url: z.string().url().optional(),
     type: z.enum(['social_post', 'photo', 'video', 'article', 'other']).optional(),
     timestamp: z.string().datetime().optional(),
-  })).optional(),
+  }).strict()).optional(),
   operator: z.object({
     name: z.string().optional(),
     level: z.enum(['novice', 'confirmed', 'certified']).optional(),
     public_key: PublicKey.optional(),
-  }).optional(),
+  }).strict().optional(),
   jurisdiction: z.string().default('WIPO-CAM').optional(),
   signature: Signature,
   public_key: PublicKey,

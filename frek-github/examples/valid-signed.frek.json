@@ -10,7 +10,7 @@
     "territory": "MQ",
     "sacem_id": "00123456",
     "public_key": "frek:pk:a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
-    "signature": "ed25519:aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233aabbcc112233ab"
+    "signature": "ed25519:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   },
   "event": {
     "name": "Culture Connect 2026",
@@ -26,7 +26,7 @@
     "organizer": {
       "name": "Kilti Konet",
       "public_key": "frek:pk:b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3",
-      "signature": "ed25519:bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bbccdd223344bc"
+      "signature": "ed25519:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     }
   },
   "tracklist": [
